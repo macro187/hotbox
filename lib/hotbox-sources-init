@@ -3,10 +3,8 @@ set -eu ; set -o | grep -q pipefail && set -o pipefail
 HOTBOX=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
 PATH="$HOTBOX:$HOTBOX/lib:$PATH"
 
-
 . hotbox-use-shell.sh
 . hotbox-use-txn.sh
-
 
 HOTBOX_SOURCES="${HOTBOX_SOURCES:-}"
 
@@ -16,14 +14,13 @@ fi
 
 if [ ! "$HOTBOX_SOURCES" ] ; then
     HOTBOX_SOURCES="$HOTBOX_TXN/sources"
+    export HOTBOX_SOURCES
 
     rm -rf "$HOTBOX_SOURCES"
     mkdir -p "$HOTBOX_SOURCES"
 
-    heading "Collecting specs and features"
     for source in "$HOTBOX/specs" "$HOTBOX/features" $(hotbox-paths) ; do
-        info "$source"
-        cp -f "$source"/*.spec.sh "$source"/*.feature.sh "$HOTBOX_SOURCES" >/dev/null 2>&1 || true
+        hotbox-sources-add "$source"
     done
 fi
 

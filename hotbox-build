@@ -40,7 +40,7 @@ spec="$1" ; shift
 
 
 for source in $commandline_sources ; do
-    add_source "$source"
+    hotbox-sources-add "$source"
 done
 
 

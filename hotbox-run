@@ -7,6 +7,7 @@ PATH="$HOTBOX:$HOTBOX/lib:$PATH"
 . hotbox-use-shell.sh
 . hotbox-use-state.sh
 . hotbox-use-txn.sh
+. hotbox-use-sources.sh
 
 
 #
