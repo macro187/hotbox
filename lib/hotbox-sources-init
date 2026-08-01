@@ -17,11 +17,8 @@ fi
 if [ ! "$HOTBOX_SOURCES" ] ; then
     HOTBOX_SOURCES="$HOTBOX_TXN/sources"
 
-    heading "Creating HOTBOX_SOURCES"
-    echo_on
     rm -rf "$HOTBOX_SOURCES"
     mkdir -p "$HOTBOX_SOURCES"
-    echo_off
 
     heading "Collecting specs and features"
     for source in "$HOTBOX/specs" "$HOTBOX/features" $(hotbox-paths) ; do

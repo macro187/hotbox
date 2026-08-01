@@ -1,5 +1,7 @@
 [ "${__hotbox_use_txn:-}" ] && return 0 || __hotbox_use_txn=1
 
+. hotbox-use-state.sh
+
 HOTBOX_TXN="$(hotbox-txn-begin $$)"
 export HOTBOX_TXN
 
