@@ -1,6 +1,8 @@
-. hotbox-use-shell.sh
+[ "${__hotbox_use_txn:-}" ] && return 0 || __hotbox_use_txn=1
+
+HOTBOX_TXN="$(hotbox-txn-begin $$)"
+export HOTBOX_TXN
 
 if [ "$(basename "${HOTBOX_TXN:-}")" = "$(uname -n).$$" ] ; then
-    trap "echo_off ; exit 1" INT
     trap "hotbox-txn-end $$ ; unset -v HOTBOX_TXN" EXIT
 fi

@@ -13,7 +13,4 @@ HOTBOX_TXN="${HOTBOX_TXN:-}"
 [ "$(basename "$HOTBOX_TXN")" = "$id" ] || exit 0
 [ -d "$HOTBOX_TXN" ] || exit 0
 
-heading "Ending hotbox txn $id"
-echo_on
 rm -rf "$HOTBOX_TXN"
-echo_off

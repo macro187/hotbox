@@ -3,8 +3,9 @@
 
 alias echo_on="set -x"
 alias echo_off="{ set +x ; } 2>/dev/null"
-alias checkpipe="{ ec=\$? ; [ \$ec -eq 141 ] || (exit \$ec) ; }"
+trap "echo_off ; exit 1" INT
 
+alias checkpipe="{ ec=\$? ; [ \$ec -eq 141 ] || (exit \$ec) ; }"
 
 info() {
     echo $@ >&2

@@ -5,8 +5,7 @@ PATH="$HOTBOX:$HOTBOX/lib:$PATH"
 
 
 . hotbox-use-shell.sh
-export HOTBOX_TXN="$(hotbox-txn-begin $$)"
-. "$HOTBOX/lib/hotbox-txn-end-on-exit.sh"
+. hotbox-use-txn.sh
 
 
 container=false

@@ -13,11 +13,8 @@ HOTBOX_TXN="${HOTBOX_TXN:-}"
 if [ ! "$HOTBOX_TXN" ] ; then
     id="$(uname -n).${pid}"
     HOTBOX_TXN="$HOTBOX_STATE/txns/$id"
-    heading "Beginning hotbox txn $id"
-    echo_on
     rm -rf "$HOTBOX_TXN"
-    mkdir -p "$HOTBOX_TXN"
-    echo_off
+    mkdir -p "$HOTBOX_TXN" || die "Could't create txn dir $HOTBOX_TXN"
 fi
 
 echo "$HOTBOX_TXN"
