@@ -1,4 +1,4 @@
-. $HOTBOX/lib/sh.sh
+. hotbox-use-shell.sh
 
 
 if ! docker buildx version >/dev/null 2>&1 ; then

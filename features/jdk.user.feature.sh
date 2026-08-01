@@ -1,4 +1,4 @@
-. $HOTBOX/lib/sh.sh
+. hotbox-use-shell.sh
 
 
 if ! which javac >/dev/null ; then

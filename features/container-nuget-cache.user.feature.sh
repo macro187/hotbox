@@ -1,4 +1,4 @@
-. $HOTBOX/lib/sh.sh
+. hotbox-use-shell.sh
 export HOTBOX_STATE="$(hotbox-state-init)"
 
 heading "Linking NuGet package cache to hotbox state"

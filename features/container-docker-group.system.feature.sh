@@ -1,4 +1,4 @@
-. $HOTBOX/lib/sh.sh
+. hotbox-use-shell.sh
 
 
 [ "${HOTBOX_USER:-}" ] || die "HOTBOX_USER not set"

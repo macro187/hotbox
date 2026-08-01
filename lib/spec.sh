@@ -1,7 +1,7 @@
 [ ! "${__hotbox_spec:-}" ] || return 0 ; __hotbox_spec=1
 
 
-. $HOTBOX/lib/sh.sh
+. hotbox-use-shell.sh
 
 
 include() {

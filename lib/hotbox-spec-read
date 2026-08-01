@@ -4,7 +4,7 @@ HOTBOX=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
 PATH="$HOTBOX:$HOTBOX/lib:$PATH"
 
 
-. "$HOTBOX/lib/sh.sh"
+. hotbox-use-shell.sh
 export HOTBOX_TXN="$(hotbox-txn-begin $$)"
 . "$HOTBOX/lib/hotbox-txn-end-on-exit.sh"
 export HOTBOX_SOURCES="$(hotbox-sources-init)"

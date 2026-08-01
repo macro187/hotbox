@@ -1,4 +1,4 @@
-. $HOTBOX/lib/sh.sh
+. hotbox-use-shell.sh
 
 
 if ! docker compose version >/dev/null 2>&1 ; then

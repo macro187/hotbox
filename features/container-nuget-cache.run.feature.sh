@@ -1,4 +1,4 @@
-. $HOTBOX/lib/sh.sh
+. hotbox-use-shell.sh
 export HOTBOX_STATE="$(hotbox-state-init)"
 
 if ! [ -d $HOTBOX_STATE/nuget-package-cache ] ; then

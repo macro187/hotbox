@@ -1,4 +1,4 @@
-. $HOTBOX/lib/sh.sh
+. hotbox-use-shell.sh
 
 
 info "Writing .profile.d/40-dmd-activate.sh that activates the dlang dmd compiler on login"

@@ -1,4 +1,4 @@
-[ ! "${__hotbox_sh:-}" ] || return 0 ; __hotbox_sh=1
+[ "${__hotbox_use_shell:-}" ] && return 0 || __hotbox_use_shell=1
 
 
 alias echo_on="set -x"
