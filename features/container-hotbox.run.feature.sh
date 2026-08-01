@@ -1,5 +1,5 @@
 . hotbox-use-shell.sh
-export HOTBOX_STATE="$(hotbox-state-init)"
+. hotbox-use-state.sh
 
 host_hotbox="$HOTBOX"
 host_hotbox_state="$HOTBOX_STATE"

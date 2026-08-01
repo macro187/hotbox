@@ -5,7 +5,7 @@ PATH="$HOTBOX:$HOTBOX/lib:$PATH"
 
 
 . hotbox-use-shell.sh
-export HOTBOX_STATE="$(hotbox-state-init)"
+. hotbox-use-state.sh
 export HOTBOX_TXN="$(hotbox-txn-begin $$)"
 . "$HOTBOX/lib/hotbox-txn-end-on-exit.sh"
 export HOTBOX_SOURCES="$(hotbox-sources-init)"

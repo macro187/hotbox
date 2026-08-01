@@ -1,5 +1,5 @@
 . hotbox-use-shell.sh
-export HOTBOX_STATE="$(hotbox-state-init)"
+. hotbox-use-state.sh
 
 heading "Linking sbt cache to hotbox state"
 echo_on

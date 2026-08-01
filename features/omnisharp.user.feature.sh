@@ -1,5 +1,5 @@
 . hotbox-use-shell.sh
-export HOTBOX_STATE="$(hotbox-state-init)"
+. hotbox-use-state.sh
 
 
 version="1.39.11"

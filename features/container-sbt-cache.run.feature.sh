@@ -1,5 +1,5 @@
 . hotbox-use-shell.sh
-export HOTBOX_STATE="$(hotbox-state-init)"
+. hotbox-use-state.sh
 
 if [ ! -d $HOTBOX_STATE/sbt-cache ] ; then
     heading "Creating sbt cache in hotbox state"
