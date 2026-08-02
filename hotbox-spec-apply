@@ -48,5 +48,5 @@ for feature in $features ; do
             $container || continue;
             ;;
     esac
-    "$HOTBOX/hotbox-feature-apply" $system_switch "$feature"
+    "hotbox-feature-apply" $system_switch "$feature"
 done

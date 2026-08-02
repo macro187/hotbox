@@ -81,7 +81,7 @@ image_id="$(docker image ls -q $image)"
 # Build container image if necessary
 #
 if [ -z "$image_id" ] ; then
-    $HOTBOX/hotbox-build \
+    hotbox-build \
         $source_options \
         $spec
 fi
@@ -90,7 +90,7 @@ fi
 #
 # Start or join container
 #
-$HOTBOX/hotbox-run \
+hotbox-run \
     $volume_options \
     $workdir_options \
     $spec $name \

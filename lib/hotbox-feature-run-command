@@ -20,4 +20,4 @@ script="$HOTBOX_SOURCES/$feature.$command.feature.sh"
 [ -f "$script" ] || exit 0
 
 
-env HOTBOX="$HOTBOX" PATH="$HOTBOX:$HOTBOX/lib:$PATH" /bin/sh -eu $script || die "Feature script failed: $script"
+env HOTBOX="$HOTBOX" PATH="$PATH" /bin/sh -eu $script || die "Feature script failed: $script"
