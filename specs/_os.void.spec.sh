@@ -1,4 +1,4 @@
-. $HOTBOX/lib/spec.sh
+. hotbox-spec.sh
 
 baseimage voidlinux/voidlinux
 shell /bin/bash
