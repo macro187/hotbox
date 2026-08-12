@@ -16,6 +16,12 @@ if ! which git >/dev/null ; then
             echo_off
             ;;
 
+        void)
+            echo_on
+            doas xbps-install -y git
+            echo_off
+            ;;
+
         *)
             die "Don't know how to install git on $(current_distro) os"
             ;;
