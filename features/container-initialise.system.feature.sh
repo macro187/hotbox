@@ -17,6 +17,7 @@ case $(current_distro) in
 
     void)
         echo_on
+        echo 'repository=https://repo-default.voidlinux.org/current' >/etc/xbps.d/00-repository-main.conf
         xbps-install -S
         xbps-install -uy xbps
         xbps-install -S
