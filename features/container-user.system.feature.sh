@@ -7,7 +7,7 @@
 
 
 existing_user="$(id -un $HOTBOX_UID || true)"
-if [ -n "$existing_user" ] ; then
+if [ "$existing_user" ] ; then
     echo_on
     userdel -r "$existing_user"
     echo_off

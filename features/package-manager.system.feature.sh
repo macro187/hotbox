@@ -11,7 +11,7 @@ case $(current_distro) in
                 echo "@edge$repo https://dl-cdn.alpinelinux.org/alpine/edge/$repo" >>/etc/apk/repositories
             fi
         done
-        if [ -n "${HOTBOX_REFRESH:-}" ] ; then
+        if [ "${HOTBOX_REFRESH:-}" ] ; then
             heading "Updating APK database"
             echo_on
             apk update
@@ -21,7 +21,7 @@ case $(current_distro) in
 
 
     ubuntu)
-        if [ -n "${HOTBOX_REFRESH:-}" ] ; then
+        if [ "${HOTBOX_REFRESH:-}" ] ; then
             heading "Updating APT database"
             echo_on
             env DEBIAN_FRONTEND=noninteractive apt update
@@ -31,7 +31,7 @@ case $(current_distro) in
 
 
     void)
-        if [ -n "${HOTBOX_REFRESH:-}" ] ; then
+        if [ "${HOTBOX_REFRESH:-}" ] ; then
             heading "Updating XBPS database"
             echo_on
             xbps-install -S

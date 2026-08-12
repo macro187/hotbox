@@ -38,7 +38,7 @@ workspace_local=""
 find_workspace
 
 
-if [ -n "$workspace" ] ; then
+if [ "$workspace" ] ; then
     src="$workspace"
     dst="/workspace"
     wrk="/workspace$workspace_local"
@@ -53,7 +53,7 @@ hostsrc="$src"
 if hotbox-in-container ; then
     hostsrc="$(hotbox-map-container-path $src)"
 
-    if [ -z "$hostsrc" ] ; then
+    if [ ! "$hostsrc" ] ; then
         warn "/workspace will be unavailable because $src is not bind mounted from the container host"
         echo --workdir /workspace
         exit 0

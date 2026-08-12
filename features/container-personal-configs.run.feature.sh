@@ -19,7 +19,7 @@ fi
 host_configs="$configs"
 if hotbox-in-container ; then
     host_configs="$(hotbox-map-container-path $configs)"
-    if [ -z "$host_configs" ] ; then
+    if [ ! "$host_configs" ] ; then
         warn "$configs not bind-mounted from host, /hotbox-personal-configs will be unavailable in container"
         exit 0
     fi

@@ -80,7 +80,7 @@ image_id="$(docker image ls -q $image)"
 #
 # Build container image if necessary
 #
-if [ -z "$image_id" ] ; then
+if [ ! "$image_id" ] ; then
     hotbox-build \
         $source_options \
         $spec

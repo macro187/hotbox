@@ -3,6 +3,6 @@ if [ -d /tmp/.X11-unix ] ; then
 fi
 
 
-if [ -n "${DISPLAY:-}" ] ; then
+if [ "${DISPLAY:-}" ] ; then
     echo --env DISPLAY=$DISPLAY
 fi

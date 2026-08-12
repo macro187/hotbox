@@ -6,7 +6,7 @@ heading "Locating cook"
 
 cook="$(which cook || true)"
 cook="${cook%/*}"
-if [ -z "$cook" ] ; then
+if [ ! "$cook" ] ; then
     warn "cook not found on PATH, /cook will be unavailable in container"
     exit 0
 fi
@@ -15,7 +15,7 @@ fi
 host_cook="$cook"
 if hotbox-in-container ; then
     host_cook="$(hotbox-map-container-path $cook)"
-    if [ -z "$host_cook" ] ; then
+    if [ ! "$host_cook" ] ; then
         warn "$cook not bind-mounted from host, /cook will be unavailable in container"
         exit 0
     fi

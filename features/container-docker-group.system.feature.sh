@@ -8,7 +8,7 @@ HOTBOX_DOCKER_GID="${HOTBOX_DOCKER_GID:-}"
 add_docker_group() {
     heading "Setting up Docker group"
 
-    if [ -z "$HOTBOX_DOCKER_GID" ] ; then
+    if [ ! "$HOTBOX_DOCKER_GID" ] ; then
         info "No HOTBOX_DOCKER_GID specified, nothing to do"
         return 0
     fi
@@ -19,7 +19,7 @@ add_docker_group() {
         return 0
     fi
 
-    if [ -n "$existing_group" ] ; then
+    if [ "$existing_group" ] ; then
         die "HOTBOX_DOCKER_GID $HOTBOX_DOCKER_GID already in use by group $existing_group"
     fi
 
@@ -43,7 +43,7 @@ add_user_to_docker_group() {
 
     local docker_gid
     docker_gid="$(getent group docker | cut -d: -f3 || checkpipe)"
-    if [ -z "$docker_gid" ] ; then
+    if [ ! "$docker_gid" ] ; then
         info "No docker group on system, can't add"
         return 0
     fi
