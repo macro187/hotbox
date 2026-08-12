@@ -48,9 +48,9 @@ build_dcd_from_source() {
 
 
 install_serve_d_binary_dist() {
-    version="0.8.0-beta.14"
+    version="0.8.0-beta.18"
     distfile="serve-d_$version-linux-x86_64.tar.xz"
-    url="https://github.com/Pure-D/serve-d/releases/download/v0.8.0-beta.14/$distfile"
+    url="https://github.com/Pure-D/serve-d/releases/download/v$version/$distfile"
 
     echo_on
     cd $HOME
@@ -86,9 +86,9 @@ install_serve_d_binary_dist() {
 
 
 install_dcd_binary_dist() {
-    version="0.16.0-beta.2"
+    version="0.16.3"
     distfile="dcd-v$version-linux-x86_64.tar.gz"
-    url="https://github.com/dlang-community/DCD/releases/download/v0.16.0-beta.2/$distfile"
+    url="https://github.com/dlang-community/DCD/releases/download/v$version/$distfile"
 
     echo_on
     cd $HOME
