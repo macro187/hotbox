@@ -71,7 +71,8 @@ function_exists() {
 
 
 reverse() {
-    local result=""
+    local result
+    result=""
     for word in "$@" ; do
         result="$word $result"
     done

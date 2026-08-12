@@ -41,7 +41,8 @@ add_docker_group
 add_user_to_docker_group() {
     heading "Adding user to docker group"
 
-    local docker_gid="$(getent group docker | cut -d: -f3 || checkpipe)"
+    local docker_gid
+    docker_gid="$(getent group docker | cut -d: -f3 || checkpipe)"
     if [ -z "$docker_gid" ] ; then
         info "No docker group on system, can't add"
         return 0
