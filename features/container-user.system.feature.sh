@@ -27,10 +27,7 @@ if which adduser >/dev/null 2>&1 && which addgroup >/dev/null 2>&1 ; then
 elif which useradd >/dev/null 2>&1 && which groupadd >/dev/null 2>&1 ; then
     echo_on
     groupadd --gid $HOTBOX_GID $HOTBOX_USER
-    useradd --uid $HOTBOX_UID -g $HOTBOX_USER $HOTBOX_USER
-    mkdir /home/$HOTBOX_USER
-    cp -rT /etc/skel /home/$HOTBOX_USER
-    chown -R $HOTBOX_USER:$HOTBOX_USER /home/$HOTBOX_USER
+    useradd --uid $HOTBOX_UID --gid $HOTBOX_USER --create-home $HOTBOX_USER
     echo_off
 else
     die "Neither adduser/addgroup nor useradd/groupadd are present"
