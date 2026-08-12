@@ -8,18 +8,18 @@ trap "echo_off ; exit 1" INT
 alias checkpipe="{ ec=\$? ; [ \$ec -eq 141 ] || (exit \$ec) ; }"
 
 info() {
-    echo $@ >&2
+    echo "$@" >&2
 }
 
 
 warn() {
-    info "Warning:" $@
+    info "Warning:" "$@"
 }
 
 
 die() {
     info
-    info "Error:" $@
+    info "Error:" "$@"
     exit 1
 }
 

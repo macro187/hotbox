@@ -94,4 +94,4 @@ hotbox-run \
     $volume_options \
     $workdir_options \
     $spec $name \
-    $@
+    "$@"

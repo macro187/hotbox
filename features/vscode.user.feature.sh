@@ -28,7 +28,7 @@ install_ubuntu() {
     echo_on
     cat >bin/code <<-"EOF"
 		#!/bin/sh
-		/usr/bin/code --no-sandbox --disable-gpu $@
+		/usr/bin/code --no-sandbox --disable-gpu "$@"
 	EOF
     chmod u+x bin/code
     echo_off

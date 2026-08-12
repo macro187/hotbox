@@ -97,7 +97,7 @@ if [ "$container_id" ] ; then
         --detach-keys "ctrl-\\,ctrl-\\" \
         --workdir $workdir \
         $container_id \
-        $@
+        "$@"
     echo_off
 
     exit
@@ -149,5 +149,5 @@ docker run \
     \
     $image \
     \
-    $@
+    "$@"
 echo_off
