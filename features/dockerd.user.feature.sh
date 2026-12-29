@@ -1,6 +1,6 @@
 . hotbox-use-shell.sh
 
-user="$(current_user)"
+user="$(hotbox-current-user)"
 
 if ! which dockerd >/dev/null 2>&1 ; then
     case $(hotbox-current-distro) in

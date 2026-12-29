@@ -8,6 +8,7 @@ PATH="$HOTBOX:$HOTBOX/lib:$PATH"
 . hotbox-use-txn.sh
 
 
+user="$(hotbox-current-user)"
 system=false
 while [ $# -gt 0 ] ; do
     case $1 in
@@ -31,11 +32,11 @@ feature="$1" ; shift
 
 
 if $system ; then
-    [ "$(current_user)" = "root" ] || die "Must be root to set up system features"
+    [ "$user" = "root" ] || die "Must be root to set up system features"
     command="system"
     description="system $feature"
 else
-    [ "$(current_user)" != "root" ] || die "Must be unprivileged user to set up user features"
+    [ "$user" != "root" ] || die "Must be unprivileged user to set up user features"
     command="user"
     description="$feature"
 fi

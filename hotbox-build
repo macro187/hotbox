@@ -55,9 +55,9 @@ baseimage=$(hotbox-spec-read $spec baseimage | tail -n 1 || checkpipe)
 [ "$baseimage" ] || die "No baseimage specified in $spec spec"
 
 
-user="$(current_user)"
-uid="$(current_uid)"
-gid="$(current_gid)"
+user="$(hotbox-current-user)"
+uid="$(hotbox-current-uid)"
+gid="$(hotbox-current-gid)"
 docker_gid="$(getent group docker | cut -d: -f3 || checkpipe)"
 image="hotbox-$spec:next"
 

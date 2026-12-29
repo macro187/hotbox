@@ -1,7 +1,7 @@
 . hotbox-use-shell.sh
 
 
-user="$(current_user)"
+user="$(hotbox-current-user)"
 
 
 heading "Creating /hotbox-personal-configs mount point"

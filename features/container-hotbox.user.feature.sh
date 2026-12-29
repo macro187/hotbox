@@ -1,7 +1,7 @@
 . hotbox-use-shell.sh
 
 
-user="$(current_user)"
+user="$(hotbox-current-user)"
 
 
 heading "Adding /hotbox to path"

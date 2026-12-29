@@ -30,24 +30,6 @@ heading() {
 }
 
 
-current_user() {
-    [ "${__current_user:-}" ] || __current_user="$(id -un)"
-    echo $__current_user
-}
-
-
-current_uid() {
-    [ "${__current_uid:-}" ] || __current_uid="$(id -u)"
-    echo $__current_uid
-}
-
-
-current_gid() {
-    [ "${__current_gid:-}" ] || __current_gid="$(id -g)"
-    echo $__current_gid
-}
-
-
 function_exists() {
     [ "$1" ] || die "Expected <function_name>"
     type "$1" 2>/dev/null | grep -Fq function
