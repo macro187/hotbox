@@ -43,6 +43,21 @@ fi
 
 
 hotbox-feature-exists $feature || die "Feature $feature doesn't exist"
+
+
+case $feature in
+    container-*)
+        hotbox-in-container || exit 0
+        ;;
+    wsl2-*)
+        hotbox-in-wsl2 || exit 0
+        hotbox-in-container && exit 0 || true
+        ;;
+esac
+
+
 hotbox-feature-command-exists $feature $command || exit 0
+
+
 heading "Setting up $description"
 hotbox-feature-run-command $feature $command

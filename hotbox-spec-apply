@@ -8,14 +8,9 @@ PATH="$HOTBOX:$HOTBOX/lib:$PATH"
 . hotbox-use-txn.sh
 
 
-container=false
 system=false
 while [ $# -gt 0 ] ; do
     case $1 in
-        --container)
-            shift
-            container=true
-            ;;
         --system)
             shift
             system=true
@@ -35,18 +30,13 @@ spec="$1" ; shift
 [ $# -eq 0 ] || die "Unexpected argument '$1'"
 
 
-features=$(echo $(hotbox-spec-read "$spec" feature))
-
-
 system_switch=""
 if $system ; then
     system_switch="--system"
 fi
+
+features=$(echo $(hotbox-spec-read "$spec" feature))
+
 for feature in $features ; do
-    case $feature in
-        container-*)
-            $container || continue;
-            ;;
-    esac
     "hotbox-feature-apply" $system_switch "$feature"
 done

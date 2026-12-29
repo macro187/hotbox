@@ -159,6 +159,15 @@ hotbox-feature-apply [--system] <feature>
     Name of feature to apply.
 ```
 
+### Description
+
+Features beginning with `container-` are only applied when running in
+containers.
+
+Features beginning with `wsl2-` are only applied when running in WSL2.
+
+>   This does not include in containers in WSL2
+
 
 hotbox-spec-apply
 -----------------
@@ -168,15 +177,12 @@ Apply all features in a spec to the running system
 ### Synopsis
 
 ```
-hotbox-spec-apply [--container] [--system] <spec>
+hotbox-spec-apply [--system] <spec>
 ```
 
 ### Options
 
 ```
---container
-    Include features that begin with `container-`
-
 --system
     Apply system aspects of features.  Must be run as root.
 
