@@ -2,7 +2,7 @@
 
 
 if ! which vim >/dev/null ; then
-    case $(current_distro) in
+    case $(hotbox-current-distro) in
 
         alpine)
             echo_on
@@ -25,7 +25,7 @@ if ! which vim >/dev/null ; then
             ;;
 
         *)
-            die "Don't know how to install vim on $(current_distro) os"
+            die "Don't know how to install vim on $(hotbox-current-distro) os"
             ;;
     esac
 fi

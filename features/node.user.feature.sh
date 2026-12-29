@@ -3,7 +3,7 @@
 
 if ! which node >/dev/null ; then
     heading "Installing Node.js and NPM"
-    case $(current_distro) in
+    case $(hotbox-current-distro) in
 
         alpine)
             echo_on
@@ -20,7 +20,7 @@ if ! which node >/dev/null ; then
             ;;
 
         *)
-            die "Don't know how to install node on $(current_distro) os"
+            die "Don't know how to install node on $(hotbox-current-distro) os"
             ;;
     esac
 fi

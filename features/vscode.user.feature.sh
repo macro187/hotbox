@@ -37,12 +37,12 @@ install_ubuntu() {
 
 if ! which code >/dev/null ; then
     info "Visual Studio Code not found on system, installing"
-    case $(current_distro) in
+    case $(hotbox-current-distro) in
         ubuntu)
             install_ubuntu
             ;;
         *)
-            die "Don't know how to install vscode on $(current_distro) os"
+            die "Don't know how to install vscode on $(hotbox-current-distro) os"
             ;;
     esac
 fi

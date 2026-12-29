@@ -53,8 +53,8 @@ install_void() {
 
 
 if ! which nvim >/dev/null ; then
-    install=install_$(current_distro)
-    function_exists $install || die "Don't know how to install nvim on $(current_distro) os"
+    install=install_$(hotbox-current-distro)
+    function_exists $install || die "Don't know how to install nvim on $(hotbox-current-distro) os"
     $install
 fi
 

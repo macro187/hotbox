@@ -1,7 +1,7 @@
 . hotbox-use-shell.sh
 
 
-case $(current_distro) in
+case $(hotbox-current-distro) in
 
     alpine)
         echo_on
@@ -16,6 +16,6 @@ case $(current_distro) in
         ;;
 
     *)
-        echo "Don't know how to set up man pages on $(current_distro) os"
+        echo "Don't know how to set up man pages on $(hotbox-current-distro) os"
         ;;
 esac

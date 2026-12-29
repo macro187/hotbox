@@ -10,7 +10,7 @@ fi
 
 if ! which shellcheck >/dev/null ; then
     heading "Installing shellcheck"
-    case $(current_distro) in
+    case $(hotbox-current-distro) in
 
         alpine)
             echo_on
@@ -27,7 +27,7 @@ if ! which shellcheck >/dev/null ; then
             ;;
 
         *)
-            die "Don't know how to install shellcheck on $(current_distro) os"
+            die "Don't know how to install shellcheck on $(hotbox-current-distro) os"
             ;;
     esac
 fi

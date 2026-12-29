@@ -4,7 +4,7 @@
 
 version="1.39.11"
 
-case $(current_distro) in
+case $(hotbox-current-distro) in
     alpine)
         distfile="omnisharp-linux-musl-x64-net6.0.tar.gz"
         localfile="omnisharp-linux-musl-x64-net6.0-$version.tar.gz"

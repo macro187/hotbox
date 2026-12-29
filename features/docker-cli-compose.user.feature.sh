@@ -2,7 +2,7 @@
 
 
 if ! docker compose version >/dev/null 2>&1 ; then
-    case $(current_distro) in
+    case $(hotbox-current-distro) in
 
         alpine)
             echo_on
@@ -24,7 +24,7 @@ if ! docker compose version >/dev/null 2>&1 ; then
             ;;
 
         *)
-            die "Don't know how to install Docker Compose on $(current_distro) os"
+            die "Don't know how to install Docker Compose on $(hotbox-current-distro) os"
             ;;
     esac
 fi

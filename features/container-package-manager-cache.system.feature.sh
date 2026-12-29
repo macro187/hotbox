@@ -2,7 +2,7 @@
 . hotbox-use-state.sh
 
 
-case $(current_distro) in
+case $(hotbox-current-distro) in
 
 
     alpine)
@@ -38,6 +38,6 @@ case $(current_distro) in
 
 
     *)
-        warn "Don't know how to cache packages on $(current_distro) os"
+        warn "Don't know how to cache packages on $(hotbox-current-distro) os"
         ;;
 esac

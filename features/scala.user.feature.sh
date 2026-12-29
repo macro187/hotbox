@@ -1,7 +1,7 @@
 . hotbox-use-shell.sh
 
 
-case $(current_distro) in
+case $(hotbox-current-distro) in
     alpine)
         echo_on
         doas apk add bash bash-doc

@@ -3,7 +3,7 @@
 user="$(current_user)"
 
 if ! which dockerd >/dev/null 2>&1 ; then
-    case $(current_distro) in
+    case $(hotbox-current-distro) in
 
         alpine)
             echo_on
@@ -29,12 +29,12 @@ if ! which dockerd >/dev/null 2>&1 ; then
             ;;
 
         *)
-            die "Don't know how to install Docker daemon on $(current_distro) os"
+            die "Don't know how to install Docker daemon on $(hotbox-current-distro) os"
             ;;
     esac
 fi
 
-case $(current_distro) in
+case $(hotbox-current-distro) in
 
     alpine)
         echo_on

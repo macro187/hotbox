@@ -124,7 +124,7 @@ install_dcd_binary_dist() {
 }
 
 
-case $(current_distro) in
+case $(hotbox-current-distro) in
 
     alpine)
         build_serve_d_from_source

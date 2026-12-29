@@ -99,14 +99,14 @@ install_dlang() {
 }
 
 
-case $(current_distro) in
+case $(hotbox-current-distro) in
 
     alpine)
         setup_alpine
         ;;
 
     *)
-        prerequisites=prerequisites_$(current_distro)
+        prerequisites=prerequisites_$(hotbox-current-distro)
         if function_exists $prerequisites ; then
             $prerequisites
         fi

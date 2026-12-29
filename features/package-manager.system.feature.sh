@@ -1,7 +1,7 @@
 . hotbox-use-shell.sh
 
 
-case $(current_distro) in
+case $(hotbox-current-distro) in
 
 
     alpine)
@@ -41,6 +41,6 @@ case $(current_distro) in
 
 
     *)
-        die "Don't know how to configure package manager on $(current_distro) os"
+        die "Don't know how to configure package manager on $(hotbox-current-distro) os"
         ;;
 esac

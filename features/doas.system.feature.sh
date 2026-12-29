@@ -4,7 +4,7 @@
 [ "${HOTBOX_USER:-}" ] || die "HOTBOX_USER not set"
 
 
-case $(current_distro) in
+case $(hotbox-current-distro) in
 
     alpine)
         echo_on
@@ -28,6 +28,6 @@ case $(current_distro) in
         ;;
 
     *)
-        die "Don't know how to set up doas on $(current_distro) os"
+        die "Don't know how to set up doas on $(hotbox-current-distro) os"
         ;;
 esac

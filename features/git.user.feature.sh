@@ -2,7 +2,7 @@
 
 
 if ! which git >/dev/null ; then
-    case $(current_distro) in
+    case $(hotbox-current-distro) in
 
         alpine)
             echo_on
@@ -23,7 +23,7 @@ if ! which git >/dev/null ; then
             ;;
 
         *)
-            die "Don't know how to install git on $(current_distro) os"
+            die "Don't know how to install git on $(hotbox-current-distro) os"
             ;;
     esac
 fi

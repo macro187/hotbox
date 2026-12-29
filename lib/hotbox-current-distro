@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu ; set -o | grep -q pipefail && set -o pipefail
+HOTBOX=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+PATH="$HOTBOX:$HOTBOX/lib:$PATH"
+
+
+if grep -q '^NAME="Alpine Linux"' /etc/os-release ; then
+    echo "alpine"
+elif grep -q '^NAME="Ubuntu"' /etc/os-release ; then
+    echo "ubuntu"
+elif grep -q '^NAME="[Vv]oid"' /etc/os-release ; then
+    echo "void"
+else
+    echo "unknown"
+fi
