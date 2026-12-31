@@ -10,5 +10,4 @@ PATH="$HOTBOX:$HOTBOX/lib:$PATH"
 source="${1:?expected <source>}"
 [ -d "$source" ] || die "Specified <source> not found: $source"
 
-heading "Using features and specs from $source"
 cp -f "$source"/*.spec.sh "$source"/*.feature.sh "$HOTBOX_SOURCES" >/dev/null 2>&1 || true
