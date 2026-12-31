@@ -60,7 +60,6 @@ baseimage=$(hotbox-spec-read $spec baseimage | tail -n 1 || checkpipe)
 user="$(hotbox-current-user)"
 uid="$(hotbox-current-uid)"
 gid="$(hotbox-current-gid)"
-docker_gid="$(getent group docker | cut -d: -f3 || checkpipe)"
 image="hotbox-$spec:next"
 
 
@@ -117,7 +116,6 @@ container=$(\
         --env HOTBOX_USER=$user \
         --env HOTBOX_UID=$uid \
         --env HOTBOX_GID=$gid \
-        --env HOTBOX_DOCKER_GID=$docker_gid \
         --user root \
         --workdir /root \
         $image \
@@ -169,7 +167,6 @@ container=$(\
         --env HOTBOX_USER=$user \
         --env HOTBOX_UID=$uid \
         --env HOTBOX_GID=$gid \
-        --env HOTBOX_DOCKER_GID=$docker_gid \
         --user $user \
         --workdir /home/$user \
         $image \
@@ -191,7 +188,6 @@ container=$(\
         --env HOTBOX_USER= \
         --env HOTBOX_UID= \
         --env HOTBOX_GID= \
-        --env HOTBOX_DOCKER_GID= \
         --env HOTBOX_STATE= \
         $feature_clear_env \
         --user $user \
@@ -202,6 +198,7 @@ container=$(\
 docker start -ai $container
 docker commit $container $image
 echo_off
+# TODO Clear any --env variables set by $feature_options
 
 
 heading "Committing final $spec container image"

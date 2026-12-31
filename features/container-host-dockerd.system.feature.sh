@@ -2,34 +2,29 @@
 
 
 [ "${HOTBOX_USER:-}" ] || die "HOTBOX_USER not set"
-HOTBOX_DOCKER_GID="${HOTBOX_DOCKER_GID:-}"
+[ "${HOTBOX_HOST_DOCKER_GID:-}" ] || die "HOTBOX_HOST_DOCKER_GID not set"
 
 
 add_docker_group() {
-    heading "Setting up Docker group"
+    heading "Recreating host docker group in container"
 
-    if [ ! "$HOTBOX_DOCKER_GID" ] ; then
-        info "No HOTBOX_DOCKER_GID specified, nothing to do"
-        return 0
-    fi
-
-    existing_group="$(getent group $HOTBOX_DOCKER_GID | cut -d: -f1 || checkpipe)"
+    existing_group="$(getent group $HOTBOX_HOST_DOCKER_GID | cut -d: -f1 || checkpipe)"
     if [ "$existing_group" = "docker" ] ; then
-        info "docker group already exists with GID $HOTBOX_DOCKER_GID, nothing to do"
+        info "docker group already exists in container with GID $HOTBOX_HOST_DOCKER_GID, nothing to do"
         return 0
     fi
 
     if [ "$existing_group" ] ; then
-        die "HOTBOX_DOCKER_GID $HOTBOX_DOCKER_GID already in use by group $existing_group"
+        die "HOTBOX_HOST_DOCKER_GID $HOTBOX_HOST_DOCKER_GID already in use in container by group $existing_group"
     fi
 
     if which addgroup >/dev/null 2>&1 ; then
         echo_on
-        addgroup --gid $HOTBOX_DOCKER_GID docker
+        addgroup --gid $HOTBOX_HOST_DOCKER_GID docker
         echo_off
     elif which groupadd >/dev/null 2>&1 ; then
         echo_on
-        groupadd --gid $HOTBOX_DOCKER_GID docker
+        groupadd --gid $HOTBOX_HOST_DOCKER_GID docker
         echo_off
     else
         die "Neither addgroup nor groupadd are present"
@@ -40,13 +35,6 @@ add_docker_group
 
 add_user_to_docker_group() {
     heading "Adding user to docker group"
-
-    local docker_gid
-    docker_gid="$(getent group docker | cut -d: -f3 || checkpipe)"
-    if [ ! "$docker_gid" ] ; then
-        info "No docker group on system, can't add"
-        return 0
-    fi
 
     if which addgroup >/dev/null 2>&1 ; then
         echo_on

@@ -2,7 +2,17 @@
 
 user="$(hotbox-current-user)"
 
-if ! which dockerd >/dev/null 2>&1 ; then
+install_dockerd() {
+    if [ -S /var/run/docker.sock ] ; then
+        info "dockerd already running on /var/run/docker.sock, no need to install"
+        return 0
+    fi
+
+    if which dockerd >/dev/null 2>&1 ; then
+        info "dockerd command already present, no need to install"
+        return 0
+    fi
+
     case $(hotbox-current-distro) in
 
         alpine)
@@ -32,20 +42,23 @@ if ! which dockerd >/dev/null 2>&1 ; then
             die "Don't know how to install Docker daemon on $(hotbox-current-distro) os"
             ;;
     esac
-fi
+}
+install_dockerd
 
-case $(hotbox-current-distro) in
 
-    alpine)
+add_user_to_docker_group() {
+    heading "Adding user to docker group"
+
+    if which addgroup >/dev/null 2>&1 ; then
         echo_on
         doas addgroup $user docker
         echo_off
-        ;;
-
-    void)
+    elif which usermod >/dev/null 2>&1 ; then
         echo_on
         doas usermod -a -G docker $user
         echo_off
-        ;;
-
-esac
+    else
+        die "Neither addgroup nor usermod are present"
+    fi
+}
+add_user_to_docker_group
