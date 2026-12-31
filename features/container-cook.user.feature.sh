@@ -4,14 +4,6 @@
 user="$(hotbox-current-user)"
 
 
-heading "Creating /cook mount point"
-echo_on
-doas mkdir /cook
-doas chown $user:$user /cook
-doas chmod 755 /cook
-echo_off
-
-
 heading "Adding /cook to path"
 cd $HOME
 echo_on

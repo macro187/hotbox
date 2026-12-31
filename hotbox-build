@@ -51,6 +51,8 @@ cp "$HOTBOX_SOURCES"/* "$sources_snapshot" || true
 
 
 heading "Reading '$spec' spec"
+features=$(hotbox-spec-read $spec feature)
+features=$(echo $features)
 baseimage=$(hotbox-spec-read $spec baseimage | tail -n 1 || checkpipe)
 [ "$baseimage" ] || die "No baseimage specified in $spec spec"
 
@@ -95,7 +97,12 @@ echo "FROM $baseimage" | \
 echo_off
 
 
-hotbox_mount_options="$(hotbox-feature-run-command container-hotbox run)"
+feature_options=""
+for feature in $features container-hotbox ; do
+    options="$(hotbox-feature-run-command $feature run)"
+    feature_options="$feature_options $options"
+done
+feature_options="$(echo $feature_options)"
 
 
 heading "Setting up system features in container"
@@ -104,7 +111,7 @@ container=$(\
     docker create \
         --network host \
         --hostname hotbox-$spec \
-        $hotbox_mount_options \
+        $feature_options \
         --env HOTBOX_REFRESH=$refresh \
         --env HOTBOX_SOURCES=/hotbox-state/sources/$spec.next \
         --env HOTBOX_USER=$user \
@@ -156,7 +163,7 @@ echo_on
 container=$(\
     docker create \
         --network host \
-        $hotbox_mount_options \
+        $feature_options \
         --env HOTBOX_REFRESH=$refresh \
         --env HOTBOX_SOURCES=/hotbox-state/sources/$spec.next \
         --env HOTBOX_USER=$user \
@@ -174,6 +181,8 @@ echo_off
 
 
 heading "Setting final container metadata"
+# TODO Clear additional --env variables set by $feature_options
+feature_clear_env="--env HOTBOX_HOST_DOCKER_GID="
 echo_on
 container=$(\
     docker create \
@@ -184,6 +193,7 @@ container=$(\
         --env HOTBOX_GID= \
         --env HOTBOX_DOCKER_GID= \
         --env HOTBOX_STATE= \
+        $feature_clear_env \
         --user $user \
         --workdir /home/$user \
         $image \
