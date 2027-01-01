@@ -320,12 +320,12 @@ Delete all hotbox container images and associated feature/spec snapshots.
 License
 =======
 
-MIT License (https://github.com/macro187/cook/blob/master/license.txt)
+MIT License (https://github.com/macro187/hotbox/blob/master/license.txt)
 
 
 
 Copyright
 =========
 
-Copyright (c) 2023-2024  
+Copyright (c) 2023-2027  
 Ron MacNeil (https://github.com/macro187)
