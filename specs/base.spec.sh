@@ -11,4 +11,4 @@ feature profile.d
 feature shrc.d
 feature inputrc
 feature user-bin-directory
-feature container-hotbox
+feature container-host-hotbox

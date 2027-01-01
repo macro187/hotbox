@@ -10,6 +10,6 @@ if hotbox-in-container ; then
     [ "$host_hotbox_state" ] || die "Can't mount $HOTBOX_STATE because it wasn't mounted from the host"
 fi
 
-echo --volume $host_hotbox:/hotbox
-echo --volume $host_hotbox_state:/hotbox-state
-echo --env HOTBOX_STATE=/hotbox-state
+echo --volume $host_hotbox:/host-hotbox
+echo --volume $host_hotbox_state:/host-hotbox-state
+echo --env HOTBOX_STATE=/host-hotbox-state

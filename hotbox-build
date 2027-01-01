@@ -97,7 +97,7 @@ echo_off
 
 
 feature_options=""
-for feature in $features container-hotbox ; do
+for feature in $features container-host-hotbox ; do
     options="$(hotbox-feature-run-command $feature run)"
     feature_options="$feature_options $options"
 done
@@ -112,21 +112,21 @@ container=$(\
         --hostname hotbox-$spec \
         $feature_options \
         --env HOTBOX_REFRESH=$refresh \
-        --env HOTBOX_SOURCES=/hotbox-state/sources/$spec.next \
+        --env HOTBOX_SOURCES=/host-hotbox-state/sources/$spec.next \
         --env HOTBOX_USER=$user \
         --env HOTBOX_UID=$uid \
         --env HOTBOX_GID=$gid \
         --user root \
         --workdir /root \
         $image \
-        /hotbox/hotbox-spec-apply --system $spec \
+        /host-hotbox/hotbox-spec-apply --system $spec \
         )
 docker start -ai $container
 docker commit $container $image
 echo_off
 
 
-heading "Rebuilding /hotbox mount point in container"
+heading "Rebuilding /host-hotbox mount point in container"
 echo_on
 container=$(\
     docker create \
@@ -134,14 +134,14 @@ container=$(\
         --user root \
         --workdir /root \
         $image \
-        /bin/sh -c "rm -rf /hotbox && mkdir /hotbox && chown $user:$user /hotbox && chmod 755 /hotbox" \
+        /bin/sh -c "rm -rf /host-hotbox && mkdir /host-hotbox && chown $user:$user /host-hotbox && chmod 755 /host-hotbox" \
         )
 docker start -ai $container
 docker commit $container $image
 echo_off
 
 
-heading "Rebuilding /hotbox-state mount point in container"
+heading "Rebuilding /host-hotbox-state mount point in container"
 echo_on
 container=$(\
     docker create \
@@ -149,7 +149,7 @@ container=$(\
         --user root \
         --workdir /root \
         $image \
-        /bin/sh -c "rm -rf /hotbox-state && mkdir /hotbox-state && chown $user:$user /hotbox-state && chmod 755 /hotbox-state" \
+        /bin/sh -c "rm -rf /host-hotbox-state && mkdir /host-hotbox-state && chown $user:$user /host-hotbox-state && chmod 755 /host-hotbox-state" \
         )
 docker start -ai $container
 docker commit $container $image
@@ -163,14 +163,14 @@ container=$(\
         --network host \
         $feature_options \
         --env HOTBOX_REFRESH=$refresh \
-        --env HOTBOX_SOURCES=/hotbox-state/sources/$spec.next \
+        --env HOTBOX_SOURCES=/host-hotbox-state/sources/$spec.next \
         --env HOTBOX_USER=$user \
         --env HOTBOX_UID=$uid \
         --env HOTBOX_GID=$gid \
         --user $user \
         --workdir /home/$user \
         $image \
-        /hotbox/hotbox-spec-apply $spec \
+        /host-hotbox/hotbox-spec-apply $spec \
         )
 docker start -ai $container
 docker commit $container $image

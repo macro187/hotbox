@@ -2,4 +2,4 @@
 
 feature hotbox
 feature personal-hotbox
-feature container-hotbox
+feature container-host-hotbox
