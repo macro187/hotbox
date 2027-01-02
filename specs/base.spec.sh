@@ -1,7 +1,7 @@
 . hotbox-spec.sh
 
 include _os.alpine
-feature container-package-manager-cache
+feature package-manager-shared-cache
 feature container-initialise
 feature package-manager
 feature base-tools
